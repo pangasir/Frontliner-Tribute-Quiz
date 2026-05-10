@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heroes of the UAE: Frontliners Quiz</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Noto+Sans+Arabic:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --uae-red: #CE1126;
+            --uae-green: #00732F;
+            --uae-white: #FFFFFF;
+            --uae-black: #000000;
+            --gold: #D4AF37;
+            --light-bg: #f0f4f8;
+            --card-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        body {
+            font-family: 'Poppins', 'Noto Sans Arabic', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #333;
+        }
+
+        /* Animated background particles */
+        .bg-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.3; }
+            90% { opacity: 0.3; }
+            100% { transform: translateY(-10vh) rotate(720deg); opacity: 0; }
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 30px 0 20px;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .uae-flag {
+            display: flex;
+            justify-content: center;
+            gap: 0;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            width: 120px;
+            height: 20px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .flag-red { background: var(--uae-red); width: 25%; }
+        .flag-green { background: var(--uae-green); width: 25%; }
+        .flag-white { background: var(--uae-white); width: 25%; }
+        .flag-black { background: var(--uae-black); width: 25%; }
+
+        .header h1 {
+            color: var(--uae-white);
+            font-size: clamp(1.8rem, 5vw, 2.8rem);
+            font-weight: 800;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            margin-bottom: 8px;
+        }
+
+        .header h1 span {
+            background: linear-gradient(135deg, var(--gold), #f0e68c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header .subtitle {
+            color: rgba(255,255,255,0.85);
+            font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+            font-weight: 400;
+        }
+
+        /* Hero Silhouettes */
+        .hero-silhouettes {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .hero-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255,255,255,0.2);
+            transition: all 0.3s ease;
+            animation: pulseIcon 2s infinite alternate;
+        }
+
+        .hero-icon:nth-child(2) { animation-delay: 0.3s; }
+        .hero-icon:nth-child(3) { animation-delay: 0.6s; }
+        .hero-icon:nth-child(4) { animation-delay: 0.9s; }
+
+        @keyframes pulseIcon {
+            from { transform: scale(1); }
+            to { transform: scale(1.1); }
+        }
+
+        .hero-icon:hover {
+            transform: scale(1.15) rotate(5deg);
+            background: rgba(255,255,255,0.2);
+            border-color: var(--gold);
+        }
+
+        .hero-icon svg {
+            width: 35px;
+            height: 35px;
+            fill: var(--uae-white);
+        }
+
+        /* Cards */
+        .card {
+            background: rgba(255,255,255,0.95);
+            border-radius: 24px;
+            padding: 30px;
+            box-shadow: var(--card-shadow);
+            backdrop-filter: blur(10px);
+            animation: fadeInUp 0.6s ease-out;
+            margin-bottom: 20px;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* Welcome Screen */
+        .welcome-content {
+            text-align: center;
+        }
+
+        .welcome-content h2 {
+            color: var(--uae-green);
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        .welcome-content p {
+            color: #555;
+            line-height: 1.7;
+            margin-bottom: 10px;
+            font-size: 1rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .feature-item {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            padding: 15px;
+            border-radius: 15px;
+            text-align: center;
+            border-left: 4px solid var(--uae-green);
+        }
+
+        .feature-item .emoji {
+            font-size: 2rem;
+            margin-bottom: 5px;
+        }
+
+        .feature-item h4 {
+            color: var(--uae-black);
+            font-size: 0.9rem;
+            margin-bottom: 3px;
+        }
+
+        .feature-item p {
+            color: #777;
+            font-size: 0.75rem;
+            margin: 0;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--uae-green), #00a14d);
+            color: white;
+            box-shadow: 0 6px 20px rgba(0, 115, 47, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 115, 47, 0.5);
+        }
+
+        .btn-restart {
+            background: linear-gradient(135deg, var(--uae-red), #ff4d6a);
+            color: white;
+            box-shadow: 0 6px 20px rgba(206, 17, 38, 0.4);
+        }
+
+        .btn-restart:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(206, 17, 38, 0.5);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        /* Progress Bar */
+        .progress-section {
+            margin-bottom: 25px;
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .progress-text {
+            color: var(--uae-green);
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .score-display {
+            background: linear-gradient(135deg, var(--gold), #f0e68c);
+            color: var(--uae-black);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .progress-bar-bg {
+            width: 100%;
+            height: 12px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--uae-green), var(--uae-red));
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+
+        /* Timer */
+        .timer-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .timer-circle {
+            width: 70px;
+            height: 70px;
+            position: relative;
+        }
+
+        .timer-circle svg {
+            transform: rotate(-90deg);
+            width: 70px;
+            height: 70px;
+        }
+
+        .timer-bg-circle {
+            fill: none;
+            stroke: #e0e0e0;
+            stroke-width: 5;
+        }
+
+        .timer-progress-circle {
+            fill: none;
+            stroke: var(--uae-green);
+            stroke-width: 5;
+            stroke-linecap: round;
+            transition: stroke-dashoffset 1s linear, stroke 0.3s ease;
+        }
+
+        .timer-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-weight: 800;
+            font-size: 1.3rem;
+            color: var(--uae-black);
+        }
+
+        .timer-warning {
+            color: var(--uae-red);
+            animation: timerPulse 0.5s infinite alternate;
+        }
+
+        @keyframes timerPulse {
+            from { transform: translate(-50%, -50%) scale(1); }
+            to { transform: translate(-50%, -50%) scale(1.2); }
+        }
+
+        /* Question Section */
+        .question-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .badge-science { background: #e3f2fd; color: #1565c0; }
+        .badge-math { background: #fff3e0; color: #e65100; }
+        .badge-social { background: #e8f5e9; color: #2e7d32; }
+        .badge-english { background: #fce4ec; color: #c62828; }
+
+        .question-text {
+            font-size: clamp(1.1rem, 3vw, 1.35rem);
+            color: var(--uae-black);
+            font-weight: 600;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        /* Answer Options */
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option-btn {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            width: 100%;
+            padding: 16px 20px;
+            background: #f8f9fa;
+            border: 2px solid #e0e0e0;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left;
+            font-size: 1rem;
+            color: #333;
+            font-family: inherit;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            background: #e8f5e9;
+            border-color: var(--uae-green);
+            transform: translateX(8px);
+        }
+
+        .option-btn .option-letter {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--uae-green), #00a14d);
+            color: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+        }
+
+        .option-btn:hover:not(:disabled) .option-letter {
+            background: linear-gradient(135deg, var(--uae-red), #ff4d6a);
+        }
+
+        .option-btn.correct {
+            background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+            border-color: var(--uae-green);
+        }
+
+        .option-btn.correct .option-letter {
+            background: var(--uae-green);
+        }
+
+        .option-btn.wrong {
+            background: linear-gradient(135deg, #ffebee, #ffcdd2);
+            border-color: var(--uae-red);
+        }
+
+        .option-btn.wrong .option-letter {
+            background: var(--uae-red);
+        }
+
+        .option-btn:disabled {
+            cursor: not-allowed;
+            opacity: 0.8;
+        }
+
+        /* Feedback Section */
+        .feedback-section {
+            margin-top: 25px;
+            padding: 20px;
+            border-radius: 16px;
+            animation: fadeInUp 0.4s ease-out;
+        }
+
+        .feedback-correct {
+            background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+            border-left: 5px solid var(--uae-green);
+        }
+
+        .feedback-wrong {
+            background: linear-gradient(135deg, #ffebee, #ffcdd2);
+            border-left: 5px solid var(--uae-red);
+        }
+
+        .feedback-timeout {
+            background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+            border-left: 5px solid #f57c00;
+        }
+
+        .feedback-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .feedback-correct .feedback-title { color: var(--uae-green); }
+        .feedback-wrong .feedback-title { color: var(--uae-red); }
+        .feedback-timeout .feedback-title { color: #f57c00; }
+
+        .feedback-text {
+            color: #555;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        .gratitude-msg {
+            margin-top: 12px;
+            padding: 10px 15px;
+            background: rgba(255,255,255,0.7);
+            border-radius: 10px;
+            font-style: italic;
+            color: var(--uae-green);
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .next-btn-container {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        /* End Screen */
+        .end-screen {
+            text-align: center;
+            padding: 40px 30px;
+        }
+
+        .trophy-animation {
+            font-size: 5rem;
+            animation: bounceIn 0.8s ease-out;
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0); opacity: 0; }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .end-title {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--uae-green);
+            margin: 20px 0 10px;
+        }
+
+        .final-score {
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--gold), #f0e68c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 15px 0;
+        }
+
+        .score-message {
+            font-size: 1.1rem;
+            color: #555;
+            line-height: 1.7;
+            margin: 15px 0;
+        }
+
+        .score-bar-container {
+            margin: 25px 0;
+        }
+
+        .score-bar-bg {
+            width: 100%;
+            height: 20px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .score-bar-fill {
+            height: 100%;
+            border-radius: 10px;
+            transition: width 1.5s ease-out;
+        }
+
+        .score-excellent { background: linear-gradient(90deg, var(--uae-green), #4caf50); }
+        .score-good { background: linear-gradient(90deg, #4caf50, #ffeb3b); }
+        .score-average { background: linear-gradient(90deg, #ffeb3b, #f57c00); }
+        .score-low { background: linear-gradient(90deg, #f57c00, var(--uae-red)); }
+
+        .answers-summary {
+            margin: 25px 0;
+            text-align: left;
+        }
+
+        .answers-summary h3 {
+            text-align: center;
+            margin-bottom: 15px;
+            color: var(--uae-black);
+        }
+
+        .answer-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            margin-bottom: 8px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+        }
+
+        .answer-correct { background: #e8f5e9; }
+        .answer-wrong { background: #ffebee; }
+        .answer-timeout { background: #fff3e0; }
+
+        .answer-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .icon-correct { background: var(--uae-green); }
+        .icon-wrong { background: var(--uae-red); }
+        .icon-timeout { background: #f57c00; }
+
+        .btn-container {
+            margin-top: 25px;
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Confetti */
+        .confetti-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        .confetti-piece {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            top: -10px;
+            animation: confettiFall linear forwards;
+        }
+
+        @keyframes confettiFall {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .container { padding: 15px; }
+            .card { padding: 20px; border-radius: 18px; }
+            .features-grid { grid-template-columns: 1fr; }
+            .hero-icon { width: 50px; height: 50px; }
+            .hero-icon svg { width: 28px; height: 28px; }
+            .final-score { font-size: 2.5rem; }
+            .btn { padding: 12px 25px; font-size: 0.95rem; }
+        }
+
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+    <div class="bg-particles" id="bgParticles"></div>
+    <div class="confetti-container" id="confettiContainer"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="uae-flag">
+                <div class="flag-red"></div>
+                <div class="flag-green"></div>
+                <div class="flag-white"></div>
+                <div class="flag-black"></div>
+            </div>
+            <h1>🦸 <span>Heroes of the UAE</span></h1>
+            <p class="subtitle">Frontliners Quiz Challenge</p>
+        </header>
+
+        <!-- Hero Silhouettes -->
+        <div class="hero-silhouettes">
+            <div class="hero-icon" title="Doctor">
+                <svg viewBox="0 0 64 64"><path d="M32 4C22 4 14 12 14 22c0 6 3 11 8 14v20h20V36c5-3 8-8 8-14C50 12 42 4 32 4zm-8 38h16v18H24V42zm8-14a8 8 0 110-16 8 8 0 010 16zm-6-10h4v4h4v4h-4v4h-4v-4h-4v-4h4v-4z"/></svg>
+            </div>
+            <div class="hero-icon" title="Police Officer">
+                <svg viewBox="0 0 64 64"><path d="M32 6l-6 12h-8l12 24h4l12-24h-8L32 6zm-16 36h32v18H16V42zm16-4a6 6 0 100-12 6 6 0 000 12zm-8 14h16v6H24v-6z"/></svg>
+            </div>
+            <div class="hero-icon" title="Firefighter">
+                <svg viewBox="0 0 64 64"><path d="M32 4c-4 8-10 12-10 20a10 10 0 0016 8c0 4-4 8-4 12a8 8 0 0014 0c0-4-2-6-2-10 6-2 12-8 12-16 0-10-6-14-10-14-2 0-4 2-4 2s2-6-4-2zM20 46h24v14H20V46z"/></svg>
+            </div>
+            <div class="hero-icon" title="Delivery Worker">
+                <svg viewBox="0 0 64 64"><path d="M32 6l-20 20h10v24h20V26h10L32 6zm-8 44h4v-20h-4v20zm16 0h4v-20h-4v20zm-12-28l4-4 4 4v-8h-8v8z"/></svg>
+            </div>
+        </div>
+
+        <!-- Welcome Screen -->
+        <div id="welcomeScreen" class="card">
+            <div class="welcome-content">
+                <h2>🇦🇪 Test Your Knowledge!</h2>
+                <p>Discover how much you know about the brave frontliners who keep the UAE safe and strong.</p>
+                <p>Answer <strong>10 questions</strong> covering Science, Math, Social Studies, and English!</p>
+                
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <div class="emoji">🧪</div>
+                        <h4>Science</h4>
+                        <p>PPE, Vaccines & Health</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="emoji">📐</div>
+                        <h4>Math</h4>
+                        <p>Shifts, Stats & More</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="emoji">🌍</div>
+                        <h4>Social Studies</h4>
+                        <p>Crises & UAE Response</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="emoji">📖</div>
+                        <h4>English</h4>
+                        <p>Quotes & Comprehension</p>
+                    </div>
+                </div>
+
+                <p>⏱️ You have <strong>20 seconds</strong> per question.<br>+10 points for each correct answer.</p>
+                
+                <button class="btn btn-primary" onclick="startQuiz()">
+                    🚀 Start Quiz
+                </button>
+            </div>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quizScreen" class="card hidden">
+            <!-- Progress -->
+            <div class="progress-section">
+                <div class="progress-header">
+                    <span class="progress-text">Question <span id="currentQ">1</span> of 10</span>
+                    <span class="score-display">⭐ <span id="scoreDisplay">0</span> pts</span>
+                </div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" id="progressBar" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- Timer -->
+            <div class="timer-container">
+                <div class="timer-circle">
+                    <svg viewBox="0 0 70 70">
+                        <circle class="timer-bg-circle" cx="35" cy="35" r="30"></circle>
+                        <circle class="timer-progress-circle" id="timerCircle" cx="35" cy="35" r="30" 
+                            stroke-dasharray="188.5" stroke-dashoffset="0"></circle>
+                    </svg>
+                    <span class="timer-text" id="timerText">20</span>
+                </div>
+            </div>
+
+            <!-- Question -->
+            <div id="questionArea">
+                <span class="question-badge badge-science" id="subjectBadge">SCIENCE</span>
+                <p class="question-text" id="questionText"></p>
+                <div class="options-grid" id="optionsGrid"></div>
+            </div>
+
+            <!-- Feedback -->
+            <div id="feedbackSection" class="feedback-section hidden"></div>
+            <div class="next-btn-container hidden" id="nextBtnContainer">
+                <button class="btn btn-primary" onclick="nextQuestion()">Next Question ➜</button>
+            </div>
+        </div>
+
+        <!-- End Screen -->
+        <div id="endScreen" class="card hidden">
+            <div class="end-screen">
+                <div class="trophy-animation" id="trophyEmoji">🏆</div>
+                <h2 class="end-title" id="endTitle">Quiz Complete!</h2>
+                <div class="final-score" id="finalScore">0</div>
+                <p class="score-message" id="scoreMessage"></p>
+                
+                <div class="score-bar-container">
+                    <div class="score-bar-bg">
+                        <div class="score-bar-fill" id="scoreBarFill" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <div class="gratitude-msg" id="finalGratitude">
+                    🇦🇪 Thank you for honoring our UAE frontliners! Your knowledge makes our community stronger. 🇦🇪
+                </div>
+
+                <div class="answers-summary">
+                    <h3>📋 Your Answers Summary</h3>
+                    <div id="answersList"></div>
+                </div>
+
+                <div class="btn-container">
+                    <button class="btn btn-restart" onclick="restartQuiz()">🔄 Play Again</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Questions data
+        const quizQuestions = [
+            {
+                subject: "Science",
+                badgeClass: "badge-science",
+                question: "What does PPE (Personal Protective Equipment) primarily protect frontliners from in a hospital setting?",
+                options: ["Cold weather", "Viruses and harmful pathogens", "Loud noises", "Bright lights"],
+                correctIndex: 1,
+                feedback: "PPE like masks, gloves, and gowns create a barrier against viruses and harmful pathogens, keeping frontliners safe while they care for patients.",
+                gratitude: "💙 Our healthcare heroes risked their lives wearing PPE during COVID-19. Thank you, frontliners!"
+            },
+            {
+                subject: "Math",
+                badgeClass: "badge-math",
+                question: "A hospital frontliner works 8 hours per day for 5 days. How many hours do they work in total?",
+                options: ["35 hours", "40 hours", "45 hours", "50 hours"],
+                correctIndex: 1,
+                feedback: "8 hours × 5 days = 40 hours per week. Many frontliners work even more during emergencies!",
+                gratitude: "🏥 Frontliners often work long hours to keep us safe. Thank you for calculating their effort!"
+            },
+            {
+                subject: "Social Studies",
+                badgeClass: "badge-social",
+                question: "During the COVID-19 pandemic, what crucial role did UAE frontliners play at the borders?",
+                options: ["They built new malls", "They screened travelers and enforced quarantine measures", "They designed new airplanes", "They organized sporting events"],
+                correctIndex: 1,
+                feedback: "UAE frontliners worked at airports and borders to screen travelers, enforce quarantines, and keep the community safe during the pandemic.",
+                gratitude: "✈️ Our border heroes worked tirelessly to protect the nation. We are grateful for their service!"
+            },
+            {
+                subject: "English",
+                badgeClass: "badge-english",
+                question: "Sheikh Mohammed bin Rashid said: 'Our frontliners are the true heroes of our nation.' What does 'true heroes' mean in this context?",
+                options: ["People who wear capes", "Ordinary people who do extraordinary things to help others", "People who are famous", "People who make a lot of money"],
+                correctIndex: 1,
+                feedback: "A 'true hero' is someone who courageously helps and protects others, often at personal risk. UAE frontliners exemplify this definition every day.",
+                gratitude: "🌟 Real heroes don't wear capes — they wear uniforms and scrubs. Thank you to our frontliners!"
+            },
+            {
+                subject: "Science",
+                badgeClass: "badge-science",
+                question: "How do vaccines help protect frontliners from diseases like COVID-19?",
+                options: ["They make you immune to all diseases", "They train the immune system to recognize and fight the virus", "They replace damaged cells", "They kill all bacteria in the body"],
+                correctIndex: 1,
+                feedback: "Vaccines introduce a harmless part of the virus to your body, training the immune system to recognize and fight the actual virus if you encounter it.",
+                gratitude: "💉 Scientists and health workers developed vaccines at record speed. Thank you for your dedication to science!"
+            },
+            {
+                subject: "Math",
+                badgeClass: "badge-math",
+                question: "If a frontline nurse works 3 shifts per week and each shift is 12 hours long, how many hours does she work in 4 weeks?",
+                options: ["120 hours", "144 hours", "156 hours", "168 hours"],
+                correctIndex: 1,
+                feedback: "3 shifts × 12 hours = 36 hours per week. 36 hours × 4 weeks = 144 hours total!",
+                gratitude: "🩺 144 hours of dedication! Our nurses give their time and energy to save lives. Thank you!"
+            },
+            {
+                subject: "Social Studies",
+                badgeClass: "badge-social",
+                question: "During the heavy rains and floods in the UAE (2024), which group of frontliners played a major role in rescue operations?",
+                options: ["Teachers only", "Civil Defence and emergency response teams", "Bank employees", "Tour guides"],
+                correctIndex: 1,
+                feedback: "The UAE Civil Defence and emergency response teams worked around the clock to rescue people, clear roads, and provide aid during the floods.",
+                gratitude: "🚒 Our Civil Defence heroes ran toward danger to save lives. The UAE salutes your bravery!"
+            },
+            {
+                subject: "English",
+                badgeClass: "badge-english",
+                question: "Read the sentence: 'The delivery workers continued their journeys through the storm, undeterred by the challenging conditions.' What does 'undeterred' mean?",
+                options: ["Very scared", "Not discouraged or stopped by difficulties", "Confused about the way", "Excited about the weather"],
+                correctIndex: 1,
+                feedback: "'Undeterred' means not being discouraged or prevented from continuing despite difficulties. Delivery workers kept going to ensure people received their supplies!",
+                gratitude: "📦 Delivery heroes kept our homes stocked even in the worst conditions. You are undeterred champions!"
+            },
+            {
+                subject: "Math",
+                badgeClass: "badge-math",
+                question: "In a UAE hospital with 500 frontliners, 60% are nurses. How many nurses work at the hospital?",
+                options: ["250 nurses", "280 nurses", "300 nurses", "350 nurses"],
+                correctIndex: 2,
+                feedback: "60% of 500 = 0.60 × 500 = 300 nurses! Nurses make up a vital part of any healthcare team.",
+                gratitude: "👩‍⚕️ 300 nurses working together to heal and care. Every nurse is a hero in scrubs!"
+            },
+            {
+                subject: "Science",
+                badgeClass: "badge-science",
+                question: "Why is hand hygiene considered one of the most important safety measures for frontliners?",
+                options: ["It makes hands smell nice", "It removes harmful germs and prevents the spread of infection", "It makes hands stronger", "It is required by law only in schools"],
+                correctIndex: 1,
+                feedback: "Hand hygiene with soap and water or sanitizer removes harmful germs that can spread infections. It's the #1 defense in healthcare settings!",
+                gratitude: "🧼 Simple but powerful — handwashing saves lives. Thank you to every frontliner who stayed safe so they could keep saving others!"
+            }
+        ];
+
+        // Game state
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let timeLeft = 20;
+        let timerInterval = null;
+        let answered = false;
+        let answersHistory = [];
+
+        // Initialize background particles
+        function createParticles() {
+            const container = document.getElementById('bgParticles');
+            const colors = ['#CE1126', '#00732F', '#FFD700', '#FFFFFF'];
+            
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                const size = Math.random() * 8 + 3;
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+                particle.style.animationDuration = (Math.random() * 15 + 10) + 's';
+                particle.style.animationDelay = (Math.random() * 10) + 's';
+                container.appendChild(particle);
+            }
+        }
+
+        createParticles();
+
+        // Start quiz
+        function startQuiz() {
+            currentQuestionIndex = 0;
+            score = 0;
+            answersHistory = [];
+            document.getElementById('welcomeScreen').classList.add('hidden');
+            document.getElementById('quizScreen').classList.remove('hidden');
+            document.getElementById('endScreen').classList.add('hidden');
+            loadQuestion();
+        }
+
+        // Load question
+        function loadQuestion() {
+            answered = false;
+            const q = quizQuestions[currentQuestionIndex];
+            
+            document.getElementById('currentQ').textContent = currentQuestionIndex + 1;
+            document.getElementById('scoreDisplay').textContent = score;
+            document.getElementById('progressBar').style.width = ((currentQuestionIndex) / quizQuestions.length * 100) + '%';
+            
+            const badge = document.getElementById('subjectBadge');
+            badge.textContent = q.subject;
+            badge.className = 'question-badge ' + q.badgeClass;
+            
+            document.getElementById('questionText').textContent = q.question;
+            
+            const optionsGrid = document.getElementById('optionsGrid');
+            optionsGrid.innerHTML = '';
+            
+            const letters = ['A', 'B', 'C', 'D'];
+            q.options.forEach((option, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.style.animation = `slideIn 0.3s ease-out ${index * 0.1}s both`;
+                btn.innerHTML = `
+                    <span class="option-letter">${letters[index]}</span>
+                    <span class="option-text">${option}</span>
+                `;
+                btn.onclick = () => selectAnswer(index);
+                optionsGrid.appendChild(btn);
+            });
+            
+            // Hide feedback and next button
+            document.getElementById('feedbackSection').classList.add('hidden');
+            document.getElementById('nextBtnContainer').classList.add('hidden');
+            
+            // Start timer
+            startTimer();
+        }
+
+        // Timer
+        function startTimer() {
+            timeLeft = 20;
+            updateTimerDisplay();
+            
+            if (timerInterval) clearInterval(timerInterval);
+            
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                updateTimerDisplay();
+                
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    handleTimeout();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const timerText = document.getElementById('timerText');
+            const timerCircle = document.getElementById('timerCircle');
+            
+            timerText.textContent = timeLeft;
+            
+            // Circle circumference = 2 * PI * 30 ≈ 188.5
+            const circumference = 188.5;
+            const offset = circumference - (timeLeft / 20) * circumference;
+            timerCircle.style.strokeDashoffset = offset;
+            
+            if (timeLeft <= 5) {
+                timerCircle.style.stroke = '#CE1126';
+                timerText.classList.add('timer-warning');
+            } else {
+                timerCircle.style.stroke = '#00732F';
+                timerText.classList.remove('timer-warning');
+            }
+        }
+
+        function handleTimeout() {
+            if (answered) return;
+            answered = true;
+            
+            const q = quizQuestions[currentQuestionIndex];
+            
+            // Disable all options
+            const buttons = document.querySelectorAll('.option-btn');
+            buttons.forEach((btn, i) => {
+                btn.disabled = true;
+                if (i === q.correctIndex) {
+                    btn.classList.add('correct');
+                }
+            });
+            
+            answersHistory.push({
+                questionIndex: currentQuestionIndex,
+                answered: false,
+                timedOut: true
+            });
+            
+            showFeedback('timeout', '⏰ Time\'s up!', q.feedback, q.gratitude);
+        }
+
+        // Select answer
+        function selectAnswer(selectedIndex) {
+            if (answered) return;
+            answered = true;
+            
+            clearInterval(timerInterval);
+            
+            const q = quizQuestions[currentQuestionIndex];
+            const isCorrect = selectedIndex === q.correctIndex;
+            
+            // Update score
+            if (isCorrect) {
+                score += 10;
+                document.getElementById('scoreDisplay').textContent = score;
+            }
+            
+            answersHistory.push({
+                questionIndex: currentQuestionIndex,
+                correct: isCorrect,
+                timedOut: false
+            });
+            
+            // Style buttons
+            const buttons = document.querySelectorAll('.option-btn');
+            buttons.forEach((btn, i) => {
+                btn.disabled = true;
+                if (i === q.correctIndex) {
+                    btn.classList.add('correct');
+                } else if (i === selectedIndex && !isCorrect) {
+                    btn.classList.add('wrong');
+                }
+            });
+            
+            // Show feedback
+            if (isCorrect) {
+                showFeedback('correct', '✅ Correct! Great job!', q.feedback, q.gratitude);
+            } else {
+                showFeedback('wrong', '❌ Not quite!', q.feedback, q.gratitude);
+            }
+        }
+
+        // Show feedback
+        function showFeedback(type, title, feedbackText, gratitudeMsg) {
+            const section = document.getElementById('feedbackSection');
+            section.classList.remove('hidden', 'feedback-correct', 'feedback-wrong', 'feedback-timeout');
+            section.classList.add(`feedback-${type}`);
+            
+            section.innerHTML = `
+                <div class="feedback-title">${title}</div>
+                <p class="feedback-text">${feedbackText}</p>
+                <div class="gratitude-msg">${gratitudeMsg}</div>
+            `;
+            
+            document.getElementById('nextBtnContainer').classList.remove('hidden');
+        }
+
+        // Next question
+        function nextQuestion() {
+            currentQuestionIndex++;
+            
+            if (currentQuestionIndex >= quizQuestions.length) {
+                showEndScreen();
+            } else {
+                loadQuestion();
+            }
+        }
+
+        // Show end screen
+        function showEndScreen() {
+            clearInterval(timerInterval);
+            
+            document.getElementById('quizScreen').classList.add('hidden');
+            document.getElementById('endScreen').classList.remove('hidden');
+            
+            const percentage = (score / (quizQuestions.length * 10)) * 100;
+            
+            document.getElementById('finalScore').textContent = score + ' / 100';
+            
+            let title, message, trophy, scoreClass;
+            
+            if (percentage >= 80) {
+                trophy = '🏆';
+                title = 'Outstanding Champion!';
+                message = 'You have exceptional knowledge about UAE frontliners! You truly appreciate their dedication and sacrifice.';
+                scoreClass = 'score-excellent';
+            } else if (percentage >= 60) {
+                trophy = '🌟';
+                title = 'Well Done, Hero Supporter!';
+                message = 'You know a lot about our frontliners! Keep learning and honoring those who serve our nation.';
+                scoreClass = 'score-good';
+            } else if (percentage >= 40) {
+                trophy = '💪';
+                title = 'Good Effort, Keep Learning!';
+                message = 'You\'re on the right track! There\'s more to discover about the incredible work of UAE frontliners.';
+                scoreClass = 'score-average';
+            } else {
+                trophy = '📚';
+                title = 'Let\'s Learn Together!';
+                message = 'Every answer is a learning opportunity. Explore more about UAE frontliners and try again!';
+                scoreClass = 'score-low';
+            }
+            
+            document.getElementById('trophyEmoji').textContent = trophy;
+            document.getElementById('endTitle').textContent = title;
+            document.getElementById('scoreMessage').textContent = message;
+            
+            // Animate score bar
+            setTimeout(() => {
+                const bar = document.getElementById('scoreBarFill');
+                bar.className = 'score-bar-fill ' + scoreClass;
+                bar.style.width = percentage + '%';
+            }, 300);
+            
+            // Build answers summary
+            const answersList = document.getElementById('answersList');
+            answersList.innerHTML = '';
+            
+            answersHistory.forEach((item, i) => {
+                const q = quizQuestions[item.questionIndex];
+                let itemClass, icon, iconClass;
+                
+                if (item.timedOut) {
+                    itemClass = 'answer-timeout';
+                    icon = '⏰';
+                    iconClass = 'icon-timeout';
+                } else if (item.correct) {
+                    itemClass = 'answer-correct';
+                    icon = '✓';
+                    iconClass = 'icon-correct';
+                } else {
+                    itemClass = 'answer-wrong';
+                    icon = '✗';
+                    iconClass = 'icon-wrong';
+                }
+                
+                const div = document.createElement('div');
+                div.className = 'answer-item ' + itemClass;
+                div.innerHTML = `
+                    <div class="answer-icon ${iconClass}">${icon}</div>
+                    <div>
+                        <strong>Q${i + 1}:</strong> ${q.subject} — ${item.timedOut ? 'Time ran out' : (item.correct ? 'Correct!' : 'Incorrect')}
+                    </div>
+                `;
+                answersList.appendChild(div);
+            });
+            
+            // Confetti for high scores
+            if (percentage >= 60) {
+                launchConfetti();
+            }
+        }
+
+        // Confetti effect
+        function launchConfetti() {
+            const container = document.getElementById('confettiContainer');
+            container.innerHTML = '';
+            const colors = ['#CE1126', '#00732F', '#FFD700', '#FFFFFF', '#000000'];
+            
+            for (let i = 0; i < 100; i++) {
+                const piece = document.createElement('div');
+                piece.className = 'confetti-piece';
+                piece.style.left = Math.random() * 100 + '%';
+                piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+                piece.style.animationDuration = (Math.random() * 2 + 1.5) + 's';
+                piece.style.animationDelay = (Math.random() * 1) + 's';
+                
+                const size = Math.random() * 8 + 5;
+                piece.style.width = size + 'px';
+                piece.style.height = size + 'px';
+                piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+                
+                container.appendChild(piece);
+            }
+            
+            setTimeout(() => {
+                container.innerHTML = '';
+            }, 4000);
+        }
+
+        // Restart quiz
+        function restartQuiz() {
+            document.getElementById('endScreen').classList.add('hidden');
+            document.getElementById('welcomeScreen').classList.remove('hidden');
+            document.getElementById('scoreBarFill').style.width = '0%';
+            document.getElementById('confettiContainer').innerHTML = '';
+        }
+    </script>
+</body>
+</html>
+
